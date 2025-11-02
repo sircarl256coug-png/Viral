@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insane Viral - Complete SMM Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff4757;
+            --secondary: #ff6b81;
+            --accent: #ffa502;
+            --dark: #2f3542;
+            --light: #f1f2f6;
+            --success: #2ed573;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-register {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .user-info {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .balance {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal h2 {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .close {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.1"><polygon fill="white" points="0,1000 1000,0 1000,1000"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background: var(--accent);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            background: #ff9a00;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Services Section */
+        .services {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .platform-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+
+        .platform-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .platform-header {
+            padding: 1.5rem;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .platform-icon {
+            font-size: 2.5rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .instagram { background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D); }
+        .facebook { background: #1877F2; }
+        .twitter { background: #1DA1F2; }
+        .youtube { background: #FF0000; }
+        .tiktok { background: #000000; }
+        .linkedin { background: #0077B5; }
+        .pinterest { background: #BD081C; }
+        .spotify { background: #1DB954; }
+        .telegram { background: #0088CC; }
+        .discord { background: #5865F2; }
+        .reddit { background: #FF4500; }
+        .twitch { background: #9146FF; }
+        .snapchat { background: #FFFC00; color: #000 !important; }
+        .whatsapp { background: #25D366; }
+        .clubhouse { background: #F5F5F5; color: #000 !important; }
+
+        .platform-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .platform-services {
+            padding: 1.5rem;
+        }
+
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-name {
+            font-weight: 500;
+        }
+
+        .service-price {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .order-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .order-btn:hover {
+            background: var(--secondary);
+        }
+
+        /* API Section */
+        .api-section {
+            background: var(--dark);
+            color: white;
+            padding: 5rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .api-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .api-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .api-feature {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .api-feature i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .code-sample {
+            background: #1e1e1e;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            overflow-x: auto;
+        }
+
+        /* Payment Methods Section */
+        .payment-methods {
+            background: white;
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .payment-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .payment-option {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .payment-option.selected {
+            border-color: var(--primary);
+            background: #fff5f5;
+        }
+
+        .payment-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .mtn { color: #ffcc00; }
+        .airtel { color: #e60000; }
+        .mastercard { color: #eb001b; }
+
+        .payment-form {
+            max-width: 500px;
+            margin: 3rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .payment-form.active {
+            display: block;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            background: var(--secondary);
+        }
+
+        .pay-button {
+            background: var(--success);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+
+        .pay-button:hover {
+            background: #25c46d;
+        }
+
+        /* Order History */
+        .orders-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: var(--light);
+            font-weight: 600;
+        }
+
+        .status-completed {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .status-pending {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .status-processing {
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        /* Features Section */
+        .features {
+            background: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .features h2 {
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature {
+            padding: 2rem;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 5px;
+            color: white;
+            z-index: 3000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: var(--success);
+        }
+
+        .notification.error {
+            background: var(--primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .platforms-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .auth-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification System -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-fire"></i>
+                Insane<span>Viral</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#api">API</a></li>
+                <li><a href="#payment">Payment</a></li>
+                <li><a href="#dashboard" id="dashboard-link" style="display:none;">Dashboard</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="btn btn-login" id="login-btn">Login</button>
+                <button class="btn btn-register" id="register-btn">Register</button>
+                <div id="user-menu" style="display:none;">
+                    <span id="username-display" style="color: white; margin-right: 1rem;"></span>
+                    <button class="btn btn-logout" id="logout-btn">Logout</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close" id="close-login">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <span class="close" id="close-register">&times;</span>
+            <h2>Create New Account</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-phone">Phone Number</label>
+                    <input type="tel" id="register-phone">
+                </div>
+                <button type="submit" class="submit-btn">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Funds Modal -->
+    <div class="modal" id="funds-modal">
+        <div class="modal-content">
+            <span class="close" id="close-funds">&times;</span>
+            <h2>Add Funds to Account</h2>
+            <form id="funds-form">
+                <div class="form-group">
+                    <label for="funds-amount">Amount ($)</label>
+                    <input type="number" id="funds-amount" min="5" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="funds-method">Payment Method</label>
+                    <select id="funds-method" required>
+                        <option value="">Select method</option>
+                        <option value="mtn">MTN Mobile Money</option>
+                        <option value="airtel">Airtel Money</option>
+                        <option value="card">Credit/Debit Card</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Add Funds</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="dashboard-header">
+            <h1>User Dashboard</h1>
+        </div>
+        
+        <div class="user-info">
+            <h3>Welcome, <span id="dashboard-username"></span>!</h3>
+            <p>Account Balance: $<span id="user-balance">0.00</span></p>
+            <button class="btn btn-register" id="add-funds-btn">Add Funds</button>
+        </div>
+
+        <div class="orders-table">
+            <h3>Order History</h3>
+            <table id="orders-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Service</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-body">
+                    <!-- Orders will be populated here -->
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 2rem;">No orders yet</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Go Insane Viral Across All Platforms!</h1>
+            <p>Complete Social Media Marketing Panel with Real API Integration</p>
+            <button class="cta-button">Start Growing Now <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Social Media Platforms</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">500K+</div>
+                <div class="stat-label">Orders Completed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">99.8%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Customer Support</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">All Social Media Platforms</h2>
+        <div class="platforms-grid">
+            <!-- Instagram -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <div class="platform-icon instagram">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div class="platform-name">Instagram</div>
+                </div>
+                <div class="platform-services">
+                    <div class="service-item">
+                        <span class="service-name">Followers</span>
+                        <span class="service-price">$2.99/1K</span>
+                        <button class="order-btn">Order</button>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Likes</span>
+                        <span class="service-price">$0.99/1K</span>
+                        <button class="order-btn">Order</button>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Views</span>
+                        <span class="service-price">$0.49/1K</span>
+                        <button class="order-btn">Order</button>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Comments</span>
+                        <span class="service-price">$3.99/100</span>
+                        <button class="order-btn">Order</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- YouTube -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <div class="platform-icon youtube">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-name">YouTube</div>
+                </div>
+                <div class="platform-services">
+                    <div class="service-item">
+                        <span class="service-name">Subscribers</span>
+                        <span class="service-price">$9.99/1K</span>
+                        <button class="order-btn">Order</button>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Views</span>
+                        <span class="service-price">$1.99/1K</span>
+                        <button class="order-btn">Order</button>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Likes</span>
+                        <span class="service-price">$2.99/1K</span>
+                        <button class="order-btn">Order</button>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Comments</span>
+                        <span class="service-price">$4.99/100</span>
+                        <button class="order-btn">Order</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TikTok -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <div class="platform-icon tiktok">
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                    <div class="platform-name">TikTok</div>
+                </div>
+                <div class="platform-services">
+                    <div class="service-item">
+                        <span class="service-name">Followers</span>
+                        <span class="service-price">$3.99/1K</span>
+                        <button class="order-btn">Order</button>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Likes</span>
+                        <span class="service-price">$1.49/1K</span>
+                        <button class="order-btn">Order</button>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Views</span>
+                        <span class="service-price">$0.99/1K</span>
+                        <button class="order-btn">Order</button>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Shares</span>
+                        <span class="service-price">$2.99/1K</span>
+                        <button class="order-btn">Order</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More platforms would be added here in a real implementation -->
+        </div>
+    </section>
+
+    <!-- API Section -->
+    <section class="api-section" id="api">
+        <div class="api-container">
+            <h2 class="section-title" style="color: white;">Powerful API Integration</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto; font-size: 1.2rem;">
+                Integrate our SMM services directly into your application with our robust REST API.
+            </p>
+            
+            <div class="api-features">
+                <div class="api-feature">
+                    <i class="fas fa-code"></i>
+                    <h3>RESTful API</h3>
+                    <p>Standard REST API with JSON responses for easy integration</p>
+                </div>
+                <div class="api-feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure Authentication</h3>
+                    <p>API key authentication with rate limiting and IP whitelisting</p>
+                </div>
+                <div class="api-feature">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Real-time Updates</h3>
+                    <p>Webhook support for real-time order status updates</p>
+                </div>
+            </div>
+
+            <div class="code-sample">
+                <pre style="color: #f8f8f2; font-family: 'Courier New', monospace;">
+// Example API Request
+const orderData = {
+  service: 'instagram_followers',
+  quantity: 1000,
+  link: 'https://instagram.com/username'
+};
+
+fetch('https://api.insaneviral.com/v1/order', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify(orderData)
+})
+.then(response => response.json())
+.then(data => {
+  console.log('Order created:', data);
+});</pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Methods Section -->
+    <section class="payment-methods" id="payment">
+        <div class="payment-container">
+            <h2 class="section-title">Secure Payment Methods</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #666;">Multiple payment options for Uganda and worldwide</p>
+            
+            <div class="payment-options">
+                <div class="payment-option" data-method="mtn">
+                    <div class="payment-icon mtn">₿</div>
+                    <h3>MTN Mobile Money</h3>
+                    <p>Pay using your MTN Uganda number</p>
+                </div>
+                
+                <div class="payment-option" data-method="airtel">
+                    <div class="payment-icon airtel">₿</div>
+                    <h3>Airtel Money</h3>
+                    <p>Pay using your Airtel Uganda number</p>
+                </div>
+                
+                <div class="payment-option" data-method="mastercard">
+                    <div class="payment-icon mastercard">💳</div>
+                    <h3>MasterCard</h3>
+                    <p>Secure card payments worldwide</p>
+                </div>
+            </div>
+
+            <!-- MTN Mobile Money Form -->
+            <div class="payment-form" id="mtn-form">
+                <h3>MTN Mobile Money Payment</h3>
+                <form id="mtnPaymentForm">
+                    <div class="form-group">
+                        <label for="mtn-phone">MTN Phone Number</label>
+                        <input type="tel" id="mtn-phone" placeholder="+256 XXX XXX XXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mtn-amount">Amount (UGX)</label>
+                        <input type="number" id="mtn-amount" placeholder="Enter amount" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mtn-pin">Mobile Money PIN</label>
+                        <input type="password" id="mtn-pin" placeholder="Enter your PIN" required maxlength="4">
+                    </div>
+                    <button type="submit" class="pay-button">Pay with MTN Mobile Money</button>
+                </form>
+            </div>
+
+            <!-- Airtel Money Form -->
+            <div class="payment-form" id="airtel-form">
+                <h3>Airtel Money Payment</h3>
+                <form id="airtelPaymentForm">
+                    <div class="form-group">
+                        <label for="airtel-phone">Airtel Phone Number</label>
+                        <input type="tel" id="airtel-phone" placeholder="+256 XXX XXX XXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="airtel-amount">Amount (UGX)</label>
+                        <input type="number" id="airtel-amount" placeholder="Enter amount" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="airtel-pin">Airtel Money PIN</label>
+                        <input type="password" id="airtel-pin" placeholder="Enter your PIN" required maxlength="4">
+                    </div>
+                    <button type="submit" class="pay-button">Pay with Airtel Money</button>
+                </form>
+            </div>
+
+            <!-- MasterCard Form -->
+            <div class="payment-form" id="mastercard-form">
+                <h3>MasterCard Payment</h3>
+                <form id="mastercardPaymentForm">
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required maxlength="19">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-name">Cardholder Name</label>
+                        <input type="text" id="card-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <label for="card-expiry">Expiry Date</label>
+                            <input type="text" id="card-expiry" placeholder="MM/YY" required maxlength="5">
+                        </div>
+                        <div>
+                            <label for="card-cvv">CVV</label>
+                            <input type="text" id="card-cvv" placeholder="123" required maxlength="3">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-amount">Amount (USD)</label>
+                        <input type="number" id="card-amount" placeholder="Enter amount" required>
+                    </div>
+                    <button type="submit" class="pay-button">Pay with MasterCard</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2>Why Choose Us?</h2>
+        <div class="feature-grid">
+            <div class="feature">
+                <h3>⚡ Instant Delivery</h3>
+                <p>Lightning-fast service delivery starting within minutes</p>
+            </div>
+            <div class="feature">
+                <h3>🌍 24/7 Support</h3>
+                <p>Round-the-clock customer support for global clients</p>
+            </div>
+            <div class="feature">
+                <h3>💰 Best Prices</h3>
+                <p>Most competitive pricing with bulk discounts available</p>
+            </div>
+            <div class="feature">
+                <h3>🎯 High Quality</h3>
+                <p>Premium quality services that deliver real results</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Insane Viral</h3>
+                <p>The most complete SMM panel with API integration for all social media platforms. Boost your online presence instantly!</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <div class="footer-links">
+                    <a href="#services">All Services</a>
+                    <a href="#api">API Documentation</a>
+                    <a href="#payment">Payment Methods</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <div class="footer-links">
+                    <a href="mailto:support@insaneviral.com">support@insaneviral.com</a>
+                    <a href="https://wa.me/256XXXXXXXXX">WhatsApp: +256 XXX XXX XXX</a>
+                    <a href="https://t.me/insaneviral">Telegram: @insaneviral</a>
+                    <a href="#">Live Chat: 24/7 Available</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Platforms Supported</h3>
+                <div class="footer-links">
+                    <a href="#">Instagram</a>
+                    <a href="#">YouTube</a>
+                    <a href="#">TikTok</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">+45 more platforms</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 Insane Viral. All rights reserved. | Make Your Content Go Viral! 🚀</p>
+        </div>
+    </footer>
+
+    <script>
+        // API Base URL - This will be automatically set to your Render URL
+        const API_BASE_URL = window.location.origin + '/api';
+
+        // Authentication state
+        let currentUser = null;
+        let authToken = localStorage.getItem('authToken');
+
+        // DOM Elements
+        const loginBtn = document.getElementById('login-btn');
+        const registerBtn = document.getElementById('register-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const loginModal = document.getElementById('login-modal');
+        const registerModal = document.getElementById('register-modal');
+        const fundsModal = document.getElementById('funds-modal');
+        const dashboard = document.getElementById('dashboard');
+        const userMenu = document.getElementById('user-menu');
+        const usernameDisplay = document.getElementById('username-display');
+        const dashboardUsername = document.getElementById('dashboard-username');
+        const dashboardLink = document.getElementById('dashboard-link');
+        const userBalance = document.getElementById('user-balance');
+        const ordersBody = document.getElementById('orders-body');
+        const addFundsBtn = document.getElementById('add-funds-btn');
+        const notification = document.getElementById('notification');
+
+        // Check if user is already logged in
+        if (authToken) {
+            checkAuthStatus();
+        }
+
+        // Event Listeners
+        loginBtn.addEventListener('click', () => loginModal.style.display = 'flex');
+        registerBtn.addEventListener('click', () => registerModal.style.display = 'flex');
+        logoutBtn.addEventListener('click', logout);
+        addFundsBtn.addEventListener('click', () => fundsModal.style.display = 'flex');
+
+        // Close modal events
+        document.getElementById('close-login').addEventListener('click', () => loginModal.style.display = 'none');
+        document.getElementById('close-register').addEventListener('click', () => registerModal.style.display = 'none');
+        document.getElementById('close-funds').addEventListener('click', () => fundsModal.style.display = 'none');
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) loginModal.style.display = 'none';
+            if (e.target === registerModal) registerModal.style.display = 'none';
+            if (e.target === fundsModal) fundsModal.style.display = 'none';
+        });
+
+        // Form submissions
+        document.getElementById('login-form').addEventListener('submit', handleLogin);
+        document.getElementById('register-form').addEventListener('submit', handleRegister);
+        document.getElementById('funds-form').addEventListener('submit', handleAddFunds);
+
+        // API Functions
+        async function checkAuthStatus() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/me`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                if (response.ok) {
+                    const user = await response.json();
+                    currentUser = user;
+                    updateUIForLoggedInUser();
+                    loadUserData();
+                } else {
+                    localStorage.removeItem('authToken');
+                    authToken = null;
+                }
+            } catch (error) {
+                console.error('Auth check failed:', error);
+                showNotification('Connection error. Please check your internet.', 'error');
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    authToken = data.token;
+                    localStorage.setItem('authToken', authToken);
+                    currentUser = data.user;
+                    updateUIForLoggedInUser();
+                    loadUserData();
+                    loginModal.style.display = 'none';
+                    document.getElementById('login-form').reset();
+                    showNotification('Login successful!', 'success');
+                } else {
+                    showNotification(data.message || 'Login failed', 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const phone = document.getElementById('register-phone').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name, email, password, phone })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showNotification('Registration successful! Please login.', 'success');
+                    registerModal.style.display = 'none';
+                    document.getElementById('register-form').reset();
+                } else {
+                    showNotification(data.message || 'Registration failed', 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+            }
+        }
+
+        async function handleAddFunds(e) {
+            e.preventDefault();
+            const amount = document.getElementById('funds-amount').value;
+            const method = document.getElementById('funds-method').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/payment/deposit`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({ amount: parseFloat(amount) })
+                });
+
+                if (response.ok) {
+                    showNotification(`$${amount} added to your account!`, 'success');
+                    fundsModal.style.display = 'none';
+                    document.getElementById('funds-form').reset();
+                    loadUserData();
+                } else {
+                    const data = await response.json();
+                    showNotification(data.message || 'Payment failed', 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('authToken');
+            authToken = null;
+            currentUser = null;
+            updateUIForLoggedOutUser();
+            showNotification('Logged out successfully', 'success');
+        }
+
+        async function loadUserData() {
+            if (!authToken) return;
+
+            try {
+                // Load balance
+                const balanceResponse = await fetch(`${API_BASE_URL}/user/balance`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                if (balanceResponse.ok) {
+                    const balanceData = await balanceResponse.json();
+                    userBalance.textContent = balanceData.balance.toFixed(2);
+                }
+
+                // Load orders
+                const ordersResponse = await fetch(`${API_BASE_URL}/orders`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                if (ordersResponse.ok) {
+                    const orders = await ordersResponse.json();
+                    displayOrders(orders);
+                }
+            } catch (error) {
+                console.error('Failed to load user data:', error);
+            }
+        }
+
+        function displayOrders(orders) {
+            if (orders.length === 0) {
+                ordersBody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem;">No orders yet</td></tr>';
+                return;
+            }
+
+            ordersBody.innerHTML = '';
+            orders.forEach(order => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>#${order._id ? order._id.substring(18) : 'N/A'}</td>
+                    <td>${order.service_name}</td>
+                    <td>${order.quantity}</td>
+                    <td>$${order.price.toFixed(2)}</td>
+                    <td class="status-${order.status}">${order.status.charAt(0).toUpperCase() + order.status.slice(1)}</td>
+                    <td>${new Date(order.created_at).toLocaleDateString()}</td>
+                `;
+                ordersBody.appendChild(row);
+            });
+        }
+
+        function updateUIForLoggedInUser() {
+            loginBtn.style.display = 'none';
+            registerBtn.style.display = 'none';
+            userMenu.style.display = 'flex';
+            usernameDisplay.textContent = currentUser.name;
+            dashboardUsername.textContent = currentUser.name;
+            dashboardLink.style.display = 'block';
+            dashboard.style.display = 'block';
+        }
+
+        function updateUIForLoggedOutUser() {
+            loginBtn.style.display = 'block';
+            registerBtn.style.display = 'block';
+            userMenu.style.display = 'none';
+            dashboardLink.style.display = 'none';
+            dashboard.style.display = 'none';
+        }
+
+        function showNotification(message, type) {
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        // Update order buttons to require login
+        document.querySelectorAll('.order-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                if (!authToken) {
+                    showNotification('Please login to place orders', 'error');
+                    loginModal.style.display = 'flex';
+                    return;
+                }
+
+                const serviceItem = this.closest('.service-item');
+                const serviceName = serviceItem.querySelector('.service-name').textContent;
+                const servicePriceText = serviceItem.querySelector('.service-price').textContent;
+                
+                // Extract price per unit
+                const pricePerUnit = parseFloat(servicePriceText.replace('$', '').split('/')[0]);
+                placeOrder(serviceName, pricePerUnit);
+            });
+        });
+
+        async function placeOrder(serviceName, pricePerUnit) {
+            const quantity = prompt(`Enter quantity for ${serviceName}:`);
+            if (!quantity || isNaN(quantity) || quantity <= 0) {
+                showNotification('Invalid quantity', 'error');
+                return;
+            }
+
+            const totalPrice = pricePerUnit * (quantity / 1000); // Price is per 1000 units
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/orders`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({
+                        service_name: serviceName,
+                        quantity: parseInt(quantity),
+                        price: totalPrice
+                    })
+                });
+
+                if (response.ok) {
+                    showNotification('Order placed successfully!', 'success');
+                    loadUserData(); // Reload orders and balance
+                } else {
+                    const data = await response.json();
+                    showNotification(data.message || 'Order failed', 'error');
+                }
+            } catch (error) {
+                showNotification('Network error', 'error');
+            }
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Payment method selection
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        const paymentForms = document.querySelectorAll('.payment-form');
+
+        paymentOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                paymentForms.forEach(form => form.classList.remove('active'));
+                
+                const method = this.getAttribute('data-method');
+                document.getElementById(`${method}-form`).classList.add('active');
+            });
+        });
+
+        // Form input formatting
+        document.getElementById('card-number').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ');
+            if (formattedValue) {
+                e.target.value = formattedValue;
+            }
+        });
+
+        document.getElementById('card-expiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                e.target.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+        });
+
+        // Payment form submissions
+        document.getElementById('mtnPaymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            processPayment('MTN Mobile Money');
+        });
+
+        document.getElementById('airtelPaymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            processPayment('Airtel Money');
+        });
+
+        document.getElementById('mastercardPaymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            processPayment('MasterCard');
+        });
+
+        function processPayment(method) {
+            if (!authToken) {
+                showNotification('Please login to make payments', 'error');
+                loginModal.style.display = 'flex';
+                return;
+            }
+
+            showNotification(`Processing ${method} payment...`, 'success');
+            
+            // In a real app, this would integrate with payment gateway
+            setTimeout(() => {
+                showNotification('Payment processed successfully!', 'success');
+                document.querySelectorAll('.payment-form form').forEach(form => form.reset());
+                paymentForms.forEach(form => form.classList.remove('active'));
+                paymentOptions.forEach(opt => opt.classList.remove('selected'));
+            }, 2000);
+        }
+
+        // CTA button
+        document.querySelector('.cta-button').addEventListener('click', function() {
+            if (!authToken) {
+                showNotification('Please register to get started!', 'error');
+                registerModal.style.display = 'flex';
+            } else {
+                document.querySelector('#services').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+
+        // Initialize the application
+        console.log('Insane Viral SMM Panel Loaded');
+        console.log('API Base URL:', API_BASE_URL);
+    </script>
+</body>
+</html>
